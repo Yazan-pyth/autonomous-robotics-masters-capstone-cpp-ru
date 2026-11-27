@@ -1,4 +1,4 @@
-# G5 — Миссии, диспетчеризация и общая сборка
+# G5 — Миссии и диспетчеризация
 
 Сокращения раскрыты при первом употреблении; [полный словарь терминов](../docs/GLOSSARY.md).
 
@@ -20,8 +20,8 @@ DQN не управляет мотором, не меняет пути напр�
 2. Реализовать BT, action calls к G3/G4, preemption, feedback, timeout и bounded recovery (максимум 2 попытки на этап).
 3. Сделать дешёвую offline dispatch-среду на train travel-time tables; проверить domain gap при переносе DQN в full simulation.
 4. Обучить DQN минимум с тремя training seeds, экспортировать и внедрить C++ inference.
-5. Координировать bringup/config profiles, scenario reset, manifests и общий benchmark runner на C++.
-6. Собрать integration report из результатов всех групп; остальные группы сами поставляют свои данные и разделы.
+5. Предоставить G6 интерфейсы запуска, отмены и сброса миссии, конфигурации диспетчеризации и журнал событий заявок.
+6. Передать G6 результаты сравнения диспетчеризации и раздел по миссиям для общего отчёта; участвовать в проверке полного цикла доставки.
 
 ## Вход / выход
 
@@ -35,4 +35,4 @@ Completed deliveries per simulated hour, on-time delivery rate среди все
 
 ## Приёмка и артефакты
 
-Пакеты `capstone_mission`, `capstone_benchmark`, bringup configs, BT XML (Extensible Markup Language — расширяемый язык разметки), DQN artifacts, ledger и report. Тесты: empty queue, masked actions, pickup/dropoff order, action cancel, retry limit, failure to stop. Обязанности по реализации, проверке и интеграции распределяются внутри группы. G5 не несёт единоличную ответственность за ошибки остальных групп.
+Пакет `capstone_mission`, конфигурации миссий, BT XML (Extensible Markup Language — расширяемый язык разметки), DQN artifacts, ledger и report. Тесты: empty queue, masked actions, pickup/dropoff order, action cancel, retry limit, failure to stop. Обязанности по реализации, проверке и интеграции распределяются внутри группы. Общий запуск, пакет `capstone_benchmark` и итоговую приёмку ведёт [G6](06_integration.md); G5 исправляет и проверяет собственный компонент.

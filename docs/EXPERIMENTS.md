@@ -64,7 +64,7 @@ ATE (Absolute Trajectory Error — абсолютная ошибка траек�
 
 ## Формат результатов
 
-Студенты реализуют C++ runner и C++ aggregator. Runner выполняет reset/seed/configure, ждёт readiness, запускает mission, завершает по terminal reason, пишет metrics и manifest. Aggregator проверяет полную матрицу run IDs, дубликаты и pairing, создаёт CSV (Comma-Separated Values — табличный текстовый формат со значениями, разделёнными запятыми) summaries и confidence intervals. Иллюстрации разрешено делать табличным редактором или другим plotting tool из готовых CSV; первичные метрики считаются C++.
+G6 реализует C++ runner (исполнитель экспериментов) и C++ aggregator (обработчик результатов), а G1–G5 предоставляют метрики и журналы своих компонентов. Runner выполняет reset/seed/configure, ждёт readiness, запускает mission, завершает по terminal reason, пишет metrics и manifest. Aggregator проверяет полную матрицу run IDs, дубликаты и pairing, создаёт CSV (Comma-Separated Values — табличный текстовый формат со значениями, разделёнными запятыми) summaries и confidence intervals. Иллюстрации разрешено делать табличным редактором или другим plotting tool из готовых CSV; первичные метрики считаются C++.
 
 Минимальная CSV schema:
 
